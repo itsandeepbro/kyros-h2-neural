@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Kyros</string>
+    <string name="accessibility_desc">Allows Kyros to read screen controls and perform taps, swipes, and text input to complete autonomous tasks like YouTube actions and Rapido bookings.</string>
+</resources>
