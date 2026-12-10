@@ -263,18 +263,11 @@ public class KyrosAutonomousAgent {
             List<String> nodes = svc.dumpScreenLines();
             listener.onStep("Step " + step + "/10: Observing " + pkg + "...");
 
-            String planPrompt = "You are an Android UI automation agent. Goal: " + goal + "
-"
-                + "Current app: " + pkg + "
-"
-                + "Visible screen elements:
-" + String.join("
-", nodes) + "
-"
-                + "Previous steps:
-" + history + "
-"
-                + "Reply ONLY with valid JSON: {"action":"CLICK|TYPE|SCROLL|BACK|DONE","target":"text to click","text":"text to type","summary":"short status"}";
+            String planPrompt = "You are an Android UI automation agent. Goal: " + goal + "\n"
+                + "Current app: " + pkg + "\n"
+                + "Visible screen elements:\n" + String.join("\n", nodes) + "\n"
+                + "Previous steps:\n" + history + "\n"
+                + "Reply ONLY with valid JSON: {\"action\":\"CLICK|TYPE|SCROLL|BACK|DONE\",\"target\":\"text to click\",\"text\":\"text to type\",\"summary\":\"short status\"}";
 
             String raw = callGemini(apiKey, planPrompt);
             try {
@@ -284,8 +277,7 @@ public class KyrosAutonomousAgent {
                 String target = cmd.optString("target", "");
                 String text = cmd.optString("text", "");
                 String summary = cmd.optString("summary", action);
-                history.append("Step ").append(step).append(": ").append(summary).append("
-");
+                history.append("Step ").append(step).append(": ").append(summary).append("\n");
 
                 if ("DONE".equals(action)) {
                     memory.remember("Task", goal);
@@ -320,21 +312,13 @@ public class KyrosAutonomousAgent {
     private String askCloudOrOffline(String prompt) {
         String apiKey = memory.getGeminiKey();
         if (apiKey.isEmpty()) {
-            return "**Kyros Offline Core Ready**
-
-"
-                + "• **Mobile Automation:** `Subscribe to ProBoiz 95 on YouTube`, `Book Rapido to Preet Vihar`
-"
-                + "• **Web Research:** `Research Google Willow quantum chip`
-"
-                + "• **Memory:** `Remember my exam starts in February`
-
-"
+            return "**Kyros Offline Core Ready**\n\n"
+                + "• **Mobile Automation:** `Subscribe to ProBoiz 95 on YouTube`, `Book Rapido to Preet Vihar`\n"
+                + "• **Web Research:** `Research Google Willow quantum chip`\n"
+                + "• **Memory:** `Remember my exam starts in February`\n\n"
                 + "Add a Gemini API key in **⚙** for full AI reasoning.";
         }
-        String sys = "You are KYROS, a concise personal AI assistant. User Memory:
-" + memory.getContextSummary() + "
-User: " + prompt;
+        String sys = "You are KYROS, a concise personal AI assistant. User Memory:\n" + memory.getContextSummary() + "\nUser: " + prompt;
         return callGemini(apiKey, sys);
     }
 

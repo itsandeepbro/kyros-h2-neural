@@ -50,8 +50,7 @@ public class KyrosMemory {
             JSONObject o = arr.optJSONObject(i);
             if (o != null) {
                 sb.append("- [").append(o.optString("cat")).append("] ")
-                  .append(o.optString("text")).append("
-");
+                  .append(o.optString("text")).append("\n");
             }
         }
         return sb.toString();

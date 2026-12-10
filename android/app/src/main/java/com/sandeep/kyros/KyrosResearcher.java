@@ -32,9 +32,7 @@ public class KyrosResearcher {
             JSONArray results = searchJson.getJSONObject("query").getJSONArray("search");
 
             StringBuilder report = new StringBuilder();
-            report.append("**Autonomous Web Research: ").append(cleanQuery).append("**
-
-");
+            report.append("**Autonomous Web Research: ").append(cleanQuery).append("**\n\n");
 
             if (results.length() > 0) {
                 for (int i = 0; i < Math.min(2, results.length()); i++) {
@@ -50,10 +48,7 @@ public class KyrosResearcher {
                         extract = extract.substring(0, 420) + "...";
                     }
                     if (!extract.isEmpty()) {
-                        report.append("**").append(title).append("**
-").append(extract).append("
-
-");
+                        report.append("**").append(title).append("**\n").append(extract).append("\n\n");
                     }
                 }
             }
@@ -64,18 +59,14 @@ public class KyrosResearcher {
             JSONObject ddg = new JSONObject(httpGet(ddgUrl));
             String abs = ddg.optString("AbstractText", "").trim();
             if (!abs.isEmpty() && report.indexOf(abs.substring(0, Math.min(40, abs.length()))) == -1) {
-                report.append("**Quick Summary**
-").append(abs).append("
-");
+                report.append("**Quick Summary**\n").append(abs).append("\n");
             }
 
             String finalOutput = report.toString().trim();
             if (finalOutput.equals("**Autonomous Web Research: " + cleanQuery + "**")) {
-                finalOutput += "
-No direct encyclopedia summary found. Try a more specific topic or add a Gemini API key in Settings for deep synthesis.";
+                finalOutput += "\nNo direct encyclopedia summary found. Try a more specific topic or add a Gemini API key in Settings for deep synthesis.";
             } else {
-                memory.remember("Research", cleanQuery + " -> " + finalOutput.replace("
-", " ").substring(0, Math.min(220, finalOutput.length())));
+                memory.remember("Research", cleanQuery + " -> " + finalOutput.replace("\n", " ").substring(0, Math.min(220, finalOutput.length())));
             }
             return finalOutput;
         } catch (Exception e) {
