@@ -46,7 +46,7 @@ public class KyrosAutonomousAgent {
 
                 // 1. Explicit Memory Storage
                 if (low.startsWith("remember ") || low.startsWith("save memory ")) {
-                    String note = prompt.replaceFirst("(?i)^(remember|save memory)\s+", "").trim();
+                    String note = prompt.replaceFirst("(?i)^(remember|save memory)\\s+", "").trim();
                     memory.remember("User", note);
                     listener.onComplete("Saved to persistent memory: `" + note + "`");
                     return;
@@ -160,8 +160,8 @@ public class KyrosAutonomousAgent {
 
         String pickup = "";
         String drop = "";
-        Matcher mFromTo = Pattern.compile("(?i)from\s+(.+?)\s+to\s+(.+)$").matcher(prompt);
-        Matcher mTo = Pattern.compile("(?i)\bto\s+(.+)$").matcher(prompt);
+        Matcher mFromTo = Pattern.compile("(?i)from\\s+(.+?)\\s+to\\s+(.+)$").matcher(prompt);
+        Matcher mTo = Pattern.compile("(?i)\\bto\\s+(.+)$").matcher(prompt);
         if (mFromTo.find()) {
             pickup = mFromTo.group(1).trim();
             drop = mFromTo.group(2).trim();
@@ -271,7 +271,7 @@ public class KyrosAutonomousAgent {
 
             String raw = callGemini(apiKey, planPrompt);
             try {
-                String clean = raw.replaceAll("(?s)^```json\s*|```$", "").trim();
+                String clean = raw.replaceAll("(?s)^```json\\s*|```$", "").trim();
                 JSONObject cmd = new JSONObject(clean);
                 String action = cmd.optString("action", "DONE").toUpperCase(Locale.ROOT);
                 String target = cmd.optString("target", "");

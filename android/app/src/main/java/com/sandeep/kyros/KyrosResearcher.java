@@ -18,7 +18,7 @@ public class KyrosResearcher {
     public static String researchTopic(String query, KyrosMemory memory, ProgressCallback cb) {
         try {
             String cleanQuery = query
-                .replaceAll("(?i)^(research|search web for|find info on|web research)\s+", "")
+                .replaceAll("(?i)^(research|search web for|find info on|web research)\\s+", "")
                 .trim();
             if (cleanQuery.isEmpty()) cleanQuery = query;
 
